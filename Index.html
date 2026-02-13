@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carla 💖</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background: linear-gradient(135deg,#ff6f91,#ff9671,#ffc75f);
+    font-family: Arial, sans-serif;
+    text-align:center;
+    overflow:hidden;
+    color:white;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+h1{
+    margin-top:10vh;
+    font-size:34px;
+    animation: latido 1.5s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+.contenedor{
+    position:relative;
+    width:90%;
+    max-width:400px;
+    height:300px;
+    margin-top:40px;
+}
+
+button{
+    position:absolute;
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    transition:0.2s;
+    white-space:nowrap;
+}
+
+#si{
+    background:white;
+    color:#ff4d6d;
+    left:20%;
+    top:50%;
+    font-weight:bold;
+}
+
+#no{
+    background:#333;
+    color:white;
+    left:60%;
+    top:50%;
+}
+
+.carta{
+    margin-top:20px;
+    font-size:20px;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Carla 💖<br>¿Quieres ser mi San Valentín? ✨</h1>
+
+<div class="contenedor">
+    <button id="si">Sí 💘</button>
+    <button id="no">No 😳</button>
+</div>
+
+<div id="final"></div>
+
+<script>
+
+const frases = [
+"🌸 Piénsalo otra vez bonita 💕",
+"🥺 ¿Segurita segurita?",
+"✨ Anda, dame una oportunidad 💖",
+"💘 Prometo hacerte sonreír todos los días",
+"🌹 Carla, sería el mejor San Valentín contigo",
+"😌 No te vas a arrepentir",
+"💞 Imagínate nuestras fotos juntos",
+"👑 Te trataría como reina",
+"❤️ Di que sí, no seas malita",
+"🥰 Yo sé que quieres decir que sí"
+];
+
+let tamañoSi = 1;
+const botonNo = document.getElementById("no");
+const botonSi = document.getElementById("si");
+const contenedor = document.querySelector(".contenedor");
+
+function moverNo(){
+    const ancho = contenedor.clientWidth - botonNo.offsetWidth;
+    const alto = contenedor.clientHeight - botonNo.offsetHeight;
+
+    const x = Math.random() * ancho;
+    const y = Math.random() * alto;
+
+    botonNo.style.left = x + "px";
+    botonNo.style.top = y + "px";
+
+    botonNo.innerHTML = frases[Math.floor(Math.random()*frases.length)];
+
+    if(tamañoSi < 2){
+        tamañoSi += 0.1;
+        botonSi.style.transform = "scale("+tamañoSi+")";
+    }
+}
+
+botonNo.addEventListener("mouseover", moverNo);
+botonNo.addEventListener("touchstart", moverNo);
+
+botonSi.addEventListener("click", function(){
+    document.body.innerHTML = `
+    <h1>¡Sabía que dirías que sí! 💖✨</h1>
+    <div class="carta">
+    Carla, gracias por ser tan especial 🌸💗<br><br>
+    Prometo hacerte reír, cuidarte y darte un
+    San Valentín inolvidable ❤️<br><br>
+    Este es solo el comienzo 💘🥰
+    </div>
+    `;
+});
+
+</script>
+
+</body>
+</html>
